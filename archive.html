@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归档 · 张华 · 开源与 AI 教程</title>
+<style>body{margin:0;background:#050507;color:#f5f5f7;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:880px;margin:0 auto;padding:56px 20px 80px}h1{font-size:40px;margin:0 0 8px}a{color:#2997ff;text-decoration:none}.sub{color:#a1a1a6;margin:0 0 36px}details{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 22px;margin:0 0 14px;background:rgba(255,255,255,.05)}summary{font-size:20px;font-weight:700;cursor:pointer}.row{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}.row:first-of-type{margin-top:10px}.date{color:#a1a1a6;font-size:13px;white-space:nowrap}.kind{font-size:12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px 9px;white-space:nowrap}.t{font-weight:600}.d{color:#a1a1a6;font-size:14px;line-height:1.55}</style></head>
+<body><div class="wrap"><p><a href="./">← 回首页</a></p><h1>全部归档</h1><p class="sub">按月收拢，点月份展开。</p><div id="list">加载中…</div></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data.json').then(r=>r.json()).then(d=>{
+ const all=[...(d.github||[]).map(i=>({...i,kind:'GitHub'})),...(d.ai||[]).map(i=>({...i,kind:'AI 教程'}))]
+  .filter(i=>i.title&&i.date).sort((a,b)=>b.date.localeCompare(a.date));
+ const months={};all.forEach(i=>{(months[i.date.slice(0,7)]??=[]).push(i)});
+ document.getElementById('list').innerHTML=Object.entries(months).map(([m,items],idx)=>
+  `<details ${idx===0?'open':''}><summary>${esc(m)} · ${items.length} 条</summary>`+
+  items.map(i=>`<div class="row"><span class="date">${esc(i.date.slice(5))}</span><span class="kind">${esc(i.kind)}</span><span><span class="t">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title)}</span><br><span class="d">${esc(i.desc)}</span></span></div>`).join('')+
+  `</details>`).join('')||'暂无内容';
+}).catch(()=>document.getElementById('list').textContent='加载失败，刷新试试。');
+</script></body></html>
