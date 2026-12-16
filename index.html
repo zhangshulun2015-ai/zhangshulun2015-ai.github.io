@@ -6,57 +6,100 @@
 <title>张华 · 开源与 AI 教程</title>
 <meta name="description" content="每日精选 GitHub 高星开源项目与 AI 视频制作教程。">
 <style>
-:root{--bg:#f5f5f7;--card:rgba(255,255,255,.72);--text:#1d1d1f;--muted:#6e6e73;--blue:#0066cc;--border:rgba(0,0,0,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--card:rgba(28,28,30,.72);--text:#f5f5f7;--muted:#a1a1a6;--blue:#2997ff;--border:rgba(255,255,255,.12)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:880px;margin:0 auto;padding:64px 20px 80px}
-h1{font-size:44px;line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:19px;margin:0 0 8px}
-.updated{color:var(--muted);font-size:14px;margin:0 0 48px}
-nav{display:flex;gap:10px;margin:0 0 40px;flex-wrap:wrap}
-nav button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer;backdrop-filter:blur(12px)}
-nav button.on{background:var(--blue);color:#fff;border-color:transparent}
-h2{font-size:28px;margin:48px 0 20px;letter-spacing:-.01em}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px 24px;margin:0 0 16px;backdrop-filter:blur(12px)}
-.card .date{color:var(--muted);font-size:13px;margin:0 0 6px}
-.card h3{margin:0 0 8px;font-size:20px}
+:root{--bg:#050507;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--glow:rgba(41,151,255,.35);--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 20% -5%,rgba(41,151,255,.22),transparent 60%),radial-gradient(500px 350px at 85% 10%,rgba(191,90,242,.16),transparent 60%)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 90px;position:relative}
+header{padding:88px 0 40px}
+.kicker{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(44px,8vw,76px);line-height:1.05;margin:0 0 16px;letter-spacing:-.03em}
+h1 .grad{background:linear-gradient(90deg,#2997ff,#bf5af2,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:20px;line-height:1.55;margin:0 0 36px;max-width:620px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 22px;backdrop-filter:blur(14px);min-width:130px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px}
+nav{position:sticky;top:14px;z-index:10;display:flex;gap:8px;align-items:center;background:rgba(20,20,24,.72);border:1px solid var(--border);border-radius:999px;padding:7px;margin:34px 0 8px;backdrop-filter:blur(18px);flex-wrap:wrap}
+nav button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer;transition:all .25s}
+nav button:hover{color:var(--text)}
+nav button.on{background:var(--accent);color:#fff;box-shadow:0 4px 22px var(--glow)}
+nav input{margin-left:auto;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:999px;color:var(--text);padding:9px 16px;font-size:15px;outline:none;min-width:150px}
+nav input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+h2{font-size:32px;margin:56px 0 22px;letter-spacing:-.02em}
+h2 small{color:var(--muted);font-size:15px;font-weight:400;margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;backdrop-filter:blur(14px);opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease,background .3s,border-color .3s,box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card:hover{background:var(--card2);border-color:rgba(41,151,255,.45);transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 0 1px rgba(41,151,255,.15)}
+.card .date{color:var(--accent);font-size:13px;font-weight:600;margin:0 0 8px;letter-spacing:.04em}
+.card h3{margin:0 0 10px;font-size:20px;line-height:1.35;word-break:break-word}
 .card h3 a{color:var(--text);text-decoration:none}
-.card h3 a:hover{color:var(--blue)}
-.card p{margin:0;color:var(--muted);line-height:1.6}
-footer{color:var(--muted);font-size:14px;margin-top:64px;text-align:center}
+.card h3 a:hover{color:var(--accent)}
+.card p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+.empty{color:var(--muted);padding:30px 0;display:none}
+footer{color:var(--muted);font-size:14px;margin-top:80px;text-align:center;line-height:1.8}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="glow"></div>
 <div class="wrap">
-<h1>张华</h1>
-<p class="sub">每日精选 GitHub 高星开源项目，与 AI 视频制作教程。</p>
-<p class="updated" id="updated"></p>
+<header>
+<p class="kicker">Daily Picks · 每日精选</p>
+<h1>开源与 <span class="grad">AI 教程</span></h1>
+<p class="sub">张华的收藏站：每天挑 GitHub 高星开源项目，收 AI 视频制作教程。核实过才上站。</p>
+<div class="stats">
+<div class="stat"><b id="st-total">–</b><span>累计收录</span></div>
+<div class="stat"><b id="st-today">–</b><span>今日新增</span></div>
+<div class="stat"><b id="st-date">–</b><span>最近更新</span></div>
+</div>
+</header>
 <nav>
 <button class="on" data-f="all">全部</button>
-<button data-f="github">GitHub 高星开源</button>
+<button data-f="github">GitHub 高星</button>
 <button data-f="ai">AI 教程</button>
+<input id="q" type="search" placeholder="搜索…">
 </nav>
-<section id="sec-github"><h2>GitHub 高星开源</h2><div id="list-github"></div></section>
-<section id="sec-ai"><h2>AI 教程</h2><div id="list-ai"></div></section>
-<footer>每天更新 · 内容经人工核实后收录</footer>
+<section id="sec-github"><h2>GitHub 高星开源<small>每天 2 个，星数与更新都核实</small></h2><div class="grid" id="list-github"></div><p class="empty" id="empty-github">没找到，换个词试试。</p></section>
+<section id="sec-ai"><h2>AI 教程<small>节点画布工作流优先</small></h2><div class="grid" id="list-ai"></div><p class="empty" id="empty-ai">没找到，换个词试试。</p></section>
+<footer>每天更新 · 内容经核实后收录<br>© 张华</footer>
 </div>
 <script>
+let DATA={github:[],ai:[]},filter='all',query='';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function card(it){
   const t=it.url?`<a href="${it.url}" target="_blank" rel="noopener">${it.title}</a>`:it.title;
   return `<article class="card"><p class="date">${it.date}</p><h3>${t}</h3><p>${it.desc}</p></article>`;
 }
+function render(){
+  for(const k of['github','ai']){
+    const items=DATA[k].filter(it=>!query||(it.title+it.desc).toLowerCase().includes(query));
+    document.getElementById('list-'+k).innerHTML=items.map(card).join('');
+    document.getElementById('empty-'+k).style.display=items.length?'none':'block';
+    document.getElementById('sec-'+k).style.display=(filter==='all'||filter===k)?'':'none';
+  }
+  document.querySelectorAll('.card').forEach(c=>io.observe(c));
+}
 fetch('data.json').then(r=>r.json()).then(d=>{
-  document.getElementById('updated').textContent='更新于 '+d.updated;
-  document.getElementById('list-github').innerHTML=d.github.map(card).join('');
-  document.getElementById('list-ai').innerHTML=d.ai.map(card).join('');
+  DATA=d;
+  const all=[...d.github,...d.ai];
+  document.getElementById('st-total').textContent=all.length;
+  document.getElementById('st-today').textContent=all.filter(i=>i.date===d.updated).length;
+  document.getElementById('st-date').textContent=d.updated.slice(5);
+  render();
 });
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');
-  const f=b.dataset.f;
-  document.getElementById('sec-github').style.display=(f==='all'||f==='github')?'':'none';
-  document.getElementById('sec-ai').style.display=(f==='all'||f==='ai')?'':'none';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=e=>{
+  const apply=()=>{filter=b.dataset.f;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render()};
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return}
+  const x=e.clientX,y=e.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const tr=document.startViewTransition(apply);
+  tr.ready.then(()=>document.documentElement.animate(
+    {clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},
+    {duration:520,easing:'ease-in',pseudoElement:'::view-transition-new(root)'}));
 });
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
 </script>
 </body>
 </html>
