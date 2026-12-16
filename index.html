@@ -111,6 +111,7 @@ dialog{max-width:860px;width:calc(100vw - 32px);max-height:92dvh;padding:0;overf
 <button class="on" data-f="all">全部</button>
 <button data-f="github">GitHub 高星</button>
 <button data-f="ai">AI 教程</button>
+<button id="fresh" title="绕过浏览器缓存，加载最新版">↻ 最新版</button>
 <input id="q" type="search" placeholder="搜索…" aria-label="搜索">
 </nav>
 <section id="sec-github"><h2>GitHub 高星开源<small>工具货架</small><span class="count" id="count-github"></span></h2><div class="grid" id="list-github"></div><p class="empty" id="empty-github">没找到，换个词试试。</p></section>
@@ -167,7 +168,7 @@ document.getElementById('detail').addEventListener('close',()=>{if(lastFocus)las
 document.getElementById('detail').addEventListener('click',e=>{const d=e.target;if(d.tagName==='DIALOG'){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDetail(c.dataset.k,+c.dataset.i,c)});
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(c.dataset.k,+c.dataset.i,c)}});
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   DATA={github:valid(d.github),ai:valid(d.ai)};
   const all=[...DATA.github,...DATA.ai];
   const today=new Date(),ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
@@ -176,8 +177,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   document.getElementById('st-date').textContent=(d.updated||'').slice(5)||'–';
   render();
 }).catch(()=>{document.querySelectorAll('.empty').forEach(e=>{e.textContent='内容加载失败，刷新试试。';e.style.display='block'})});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=e=>{
-  const apply=()=>{filter=b.dataset.f;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));render()};
+document.querySelectorAll('nav button[data-f]').forEach(b=>b.onclick=e=>{
+  const apply=()=>{filter=b.dataset.f;document.querySelectorAll('nav button[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()};
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return}
   const x=e.clientX,y=e.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
   document.startViewTransition(apply).ready.then(()=>document.documentElement.animate(
@@ -185,6 +186,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=e=>{
     {duration:520,easing:'ease-in',pseudoElement:'::view-transition-new(root)'}));
 });
 let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{query=e.target.value.trim().toLowerCase();render()},120)});
+document.getElementById('fresh').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
 </script>
 </body>
 </html>
