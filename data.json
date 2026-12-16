@@ -95,7 +95,13 @@
     "爆火案例拆解"
    ],
    "url": "https://www.tjaiedu.cn/aivideo/",
-   "source": "天津市人工智能+应用名师工作室"
+   "source": "天津市人工智能+应用名师工作室",
+   "links": [
+    {
+     "label": "《镇关》逐镜拆解（原提示词照抄+原片）",
+     "url": "https://www.tjaiedu.cn/aivideo/canvas-2026-11-25.html"
+    }
+   ]
   },
   {
    "date": "2026-12-15",
