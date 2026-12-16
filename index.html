@@ -119,9 +119,10 @@ function render(){
 function openDetail(k,i,trigger){
   const it=DATA[k][i],d=document.getElementById('detail');lastFocus=trigger||document.activeElement;
   const pts=(Array.isArray(it.points)&&it.points.length)?'<ul>'+it.points.slice(0,3).map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>':'';
+  const body=(Array.isArray(it.body)&&it.body.length)?it.body.map(p=>`<p>${esc(p)}</p>`).join(''):'';
   const src=it.url?`<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 / 仓库 ↗</a>`:'<p>原文链接待核实后补上。</p>';
   d.setAttribute('aria-label',it.title);
-  d.innerHTML=`<button class="close" aria-label="关闭">✕</button><p class="date">${esc(it.date)} · ${k==='github'?'GitHub 高星开源':'AI 教程'}</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>${pts}${src}<p style="font-size:13px;margin-top:20px">本站只做中文提炼与索引，原文版权归原作者。</p>`;
+  d.innerHTML=`<button class="close" aria-label="关闭">✕</button><p class="date">${esc(it.date)} · ${k==='github'?'GitHub 高星开源':'AI 教程'}</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>${body}${pts}${src}<p style="font-size:13px;margin-top:20px">本站只做中文提炼与索引，原文版权归原作者。</p>`;
   d.querySelector('.close').onclick=()=>d.close();
   d.showModal();
 }
