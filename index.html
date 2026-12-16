@@ -94,6 +94,11 @@ dialog{max-width:860px;width:calc(100vw - 32px);max-height:92dvh;padding:0;overf
 .card:hover{transform:translateY(-4px)}
 .morebtn{display:block;margin:26px auto 6px;padding:12px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f5f5f7;font-size:15px;cursor:pointer}.morebtn:hover{background:rgba(255,255,255,.12)}
 .starbadge{display:inline-block;flex:none;margin-left:auto;vertical-align:2px;font-size:13px;font-weight:700;color:#ffd60a;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.35);border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.card{min-width:0;overflow:hidden}
+.card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
