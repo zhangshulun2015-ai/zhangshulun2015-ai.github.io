@@ -15,19 +15,20 @@ button.ghost{background:rgba(255,255,255,.1)}pre{background:#14141a;border:1px s
 <label>标签（逗号分隔）</label><input id="tags" placeholder="节点画布工作流, 制作教程">
 <label>原文链接</label><input id="url" placeholder="https://">
 <label>星标（GitHub 栏目填数字，如 110931；没有留空）</label><input id="stars" inputmode="numeric">
+<label>封面图链接（可选，只填自己有权用的图；没有留空，卡片就不带图）</label><input id="cover" placeholder="https://…/cover.jpg">
 <button onclick="gen()">生成</button> <button class="ghost" onclick="copyIt()">复制结果</button>
 <pre id="out"></pre>
 <p class="tip">自己粘贴的办法：打开 GitHub 仓库的 data.json，点铅笔编辑，在对应栏目数组最前面粘贴生成内容（注意后面加逗号），提交即可。格式拿不准就发给徐爱。<br><a href="./">← 回首页</a></p>
 </main><script>
 function gen(){const v=id=>document.getElementById(id).value.trim();
  if(!v('title')||!v('desc')){alert('标题和简介必填');return}
- const it={date:new Date().toISOString().slice(0,10),title:v('title'),desc:v('desc')};
+ const now=new Date();const pad=n=>String(n).padStart(2,'0');const it={date:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()),title:v('title'),desc:v('desc')};
  const body=v('body').split('\n').map(s=>s.trim()).filter(Boolean); if(body.length)it.body=body;
  const pts=v('points').split('\n').map(s=>s.trim()).filter(Boolean); if(pts.length)it.points=pts;
  const tags=v('tags').split(/[,，]/).map(s=>s.trim()).filter(Boolean); if(tags.length)it.tags=tags;
- if(v('url'))it.url=v('url'); if(v('stars'))it.stars=+v('stars');
+ if(v('url'))it.url=v('url'); const st=v('stars').replace(/[,，\s]/g,''); if(st&&isFinite(+st))it.stars=+st; if(/^https:\/\//.test(v('cover')))it.cover=v('cover');
  const out=document.getElementById('out');out.style.display='block';
  out.textContent='栏目：'+(v('k')==='ai'?'AI 教程':'GitHub 高星开源')+'\n'+JSON.stringify(it,null,1)+',';}
 function copyIt(){const t=document.getElementById('out').textContent;if(!t){alert('先点生成');return}
- navigator.clipboard.writeText(t).then(()=>alert('已复制，发给徐爱就行'));}
+ const done=()=>alert('已复制，发给徐爱就行');const fallback=()=>{const o=document.getElementById('out');const r=document.createRange();r.selectNodeContents(o);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);alert('自动复制没成功，内容已选中，长按复制发给徐爱')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else fallback();}
 </script></body></html>
