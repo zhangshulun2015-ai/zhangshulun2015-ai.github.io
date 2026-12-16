@@ -1,25 +1,239 @@
 {
-  "updated": "2026-12-16",
-  "github": [
-    {"date":"2026-12-16","title":"tt-a1i/archify","desc":"高星开源项目，每日精选。","url":"https://github.com/tt-a1i/archify"},
-    {"date":"2026-12-16","title":"DietrichGebert/ponytail","desc":"高星开源项目，每日精选。","url":"https://github.com/DietrichGebert/ponytail"},
-    {"date":"2026-12-15","title":"heygen-com/hyperframes","desc":"高星开源项目，每日精选。","url":"https://github.com/heygen-com/hyperframes"},
-    {"date":"2026-12-15","title":"AlexsJones/llmfit","desc":"高星开源项目，每日精选。","url":"https://github.com/AlexsJones/llmfit"},
-    {"date":"2026-12-15","title":"darktable","desc":"开源摄影后期软件，RAW 处理。","url":"https://github.com/darktable-org/darktable"},
-    {"date":"2026-12-15","title":"Readest","desc":"开源电子书阅读器。","url":"https://github.com/readest/readest"},
-    {"date":"2026-12-15","title":"yt-dlp","desc":"开源视频下载工具。","url":"https://github.com/yt-dlp/yt-dlp"},
-    {"date":"2026-12-15","title":"OBS Studio","desc":"开源录屏与直播软件。","url":"https://github.com/obsproject/obs-studio"},
-    {"date":"2026-12-15","title":"ComfyUI","desc":"节点画布式 AI 图像生成工作流。","url":"https://github.com/comfyanonymous/ComfyUI"},
-    {"date":"2026-12-15","title":"Immich","desc":"开源自托管照片管理。","url":"https://github.com/immich-app/immich"}
-  ],
   "ai": [
-    {"date":"2026-12-16","title":"19 部获奖画布拆解库","desc":"《镇关》不拍脸、《贵司有尾》五视图与《机械纪元》三视图模板。爆火案例拆解。","url":""},
-    {"date":"2026-12-16","title":"AI 微短剧十阶段","desc":"季圣经→角色锁定→场景 JSON→按镜头分流模型。制作教程。","url":""},
-    {"date":"2026-12-16","title":"Everypixel 七阶段全套制作过程","desc":"AI 电影全套制作过程拆解。","url":""},
-    {"date":"2026-12-16","title":"Freepik Spaces 节点画布工作流","desc":"节点画布工作流实战。","url":""},
-    {"date":"2026-12-15","title":"Astorie 节点画布工作流","desc":"节点画布工作流。","url":""},
-    {"date":"2026-12-15","title":"《Hi, Milo》全套制作过程","desc":"出名 AI 电影全套制作过程。","url":""},
-    {"date":"2026-12-15","title":"《持械入汉：雁门烽火》节点画布复盘","desc":"爆火短篇节点画布复盘。","url":""},
-    {"date":"2026-12-15","title":"Seedance + LibTV 3+3+3 / RTCF 提示词拆解","desc":"提示词与脚本拆解。","url":""}
-  ]
+    {
+      "date": "2026-12-16",
+      "desc": "《镇关》不拍脸、《贵司有尾》五视图与《机械纪元》三视图模板。爆火案例拆解。",
+      "points": [
+        "用画布模板锁定角色与画面一致性",
+        "不拍脸也能靠构图和氛围讲故事",
+        "五视图、三视图适合先定角色再生成镜头"
+      ],
+      "title": "19 部获奖画布拆解库",
+      "url": "",
+      "tags": [
+        "节点画布",
+        "案例拆解"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "desc": "季圣经→角色锁定→场景 JSON→按镜头分流模型。制作教程。",
+      "points": [
+        "先定世界观与角色，再逐镜头生成",
+        "场景结构化描述，减少前后不一致",
+        "不同镜头选不同模型，各用所长"
+      ],
+      "title": "AI 微短剧十阶段",
+      "url": "",
+      "tags": [
+        "微短剧",
+        "制作流程"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "desc": "AI 电影全套制作过程拆解。",
+      "points": [
+        "对照检查自己的制作环节有没有漏项",
+        "看每阶段的输入、产出和返工点",
+        "全套流程比单个提示词更值得学"
+      ],
+      "title": "Everypixel 七阶段全套制作过程",
+      "url": "",
+      "tags": [
+        "全套制作"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "desc": "节点画布工作流实战。",
+      "points": [
+        "生成步骤摆在画布上，关系一目了然",
+        "适合长流程协作与复盘",
+        "改一处节点，不必推翻整条链"
+      ],
+      "title": "Freepik Spaces 节点画布工作流",
+      "url": "",
+      "tags": [
+        "节点画布"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "节点画布工作流。",
+      "points": [
+        "节点化组织素材、提示词与结果",
+        "把一次成功经验沉淀成模板",
+        "同类短片可复用骨架"
+      ],
+      "title": "Astorie 节点画布工作流",
+      "url": "",
+      "tags": [
+        "节点画布"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "出名 AI 电影全套制作过程。",
+      "points": [
+        "看成片之外的完整生产链条",
+        "关注角色一致性如何跨镜头保持",
+        "拆解声音与画面如何配合"
+      ],
+      "title": "《Hi, Milo》全套制作过程",
+      "url": "",
+      "tags": [
+        "全套制作"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "爆火短篇节点画布复盘。",
+      "points": [
+        "历史题材如何用节点画布组织镜头",
+        "重点看失败与修正过程",
+        "借鉴场景与人物设定方法"
+      ],
+      "title": "《持械入汉：雁门烽火》节点画布复盘",
+      "url": "",
+      "tags": [
+        "节点画布",
+        "复盘"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "提示词与脚本拆解。",
+      "points": [
+        "提示词拆成固定结构，减少临场发挥",
+        "脚本先行，再谈生成参数",
+        "适合整理成自己的提示词模板"
+      ],
+      "title": "Seedance + LibTV 3+3+3 / RTCF 提示词拆解",
+      "url": "",
+      "tags": [
+        "提示词",
+        "Seedance"
+      ]
+    }
+  ],
+  "github": [
+    {
+      "date": "2026-12-16",
+      "desc": "把想法、方案或代码仓库变成可交互图解的 Agent 技能。",
+      "points": [
+        "多种图解类型，也能把问题做成一页式说明",
+        "可读真实仓库生成架构图，并做耦合与热点诊断",
+        "产物是单个 HTML，便于离线打开和分享；Apache-2.0，收录时约11.1万星"
+      ],
+      "title": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "stars": 110931
+    },
+    {
+      "date": "2026-12-16",
+      "desc": "让 AI 编程助手先复用、少写代码的技能与规则集。",
+      "points": [
+        "写新代码前先查现有实现、标准库和平台原生能力",
+        "只写任务真正需要的部分，不为炫技加层",
+        "安全与校验不因省代码被砍；MIT，收录时约21.4万星"
+      ],
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "stars": 213902
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "HeyGen 开源的 AI 视频编辑框架：写 HTML，渲染成 MP4。",
+      "points": [
+        "用网页技术描述画面、字幕和动画，再渲染视频",
+        "能编辑自有素材，也能把参考片重做成可改工程",
+        "可配合编程助手使用；Apache-2.0，收录时约10.7万星"
+      ],
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "stars": 104035
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "一条命令判断你的电脑适合本地跑哪些大模型。",
+      "points": [
+        "自动检测 CPU、内存、显卡与显存",
+        "按模型大小、量化格式和上下文估算运行效果",
+        "有终端、命令行和网页/API 用法；MIT，收录时约4.1万星"
+      ],
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "stars": 40728
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "开源摄影后期软件，擅长 RAW 照片处理。",
+      "points": [
+        "非破坏性编辑，原始照片不被改动",
+        "适合批量整理、选片和统一调色",
+        "可作为付费修图软件的免费替代之一"
+      ],
+      "title": "darktable",
+      "url": "https://github.com/darktable-org/darktable",
+      "stars": 13626
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "开源电子书阅读器，适合跨设备看书。",
+      "points": [
+        "支持常见电子书格式",
+        "开源免费，可自托管同步",
+        "适合想摆脱封闭阅读生态的人"
+      ],
+      "title": "Readest",
+      "url": "https://github.com/readest/readest",
+      "stars": 27360
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "开源视频下载工具，支持大量视频站点。",
+      "points": [
+        "命令行下载，可选清晰度与字幕",
+        "适合保存自己有权保存的公开视频",
+        "更新频繁，跟进站点规则变化"
+      ],
+      "title": "yt-dlp",
+      "url": "https://github.com/yt-dlp/yt-dlp"
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "开源录屏与直播软件，创作者常用。",
+      "points": [
+        "同时采集屏幕、摄像头和声音",
+        "支持多场景切换与推流直播",
+        "免费开源，插件生态丰富"
+      ],
+      "title": "OBS Studio",
+      "url": "https://github.com/obsproject/obs-studio"
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "节点画布式 AI 图像生成工作流工具。",
+      "points": [
+        "把模型、提示词和处理步骤连成节点图",
+        "适合复现、拆解和分享复杂生成流程",
+        "与本站的节点画布教程正好配套"
+      ],
+      "title": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI"
+    },
+    {
+      "date": "2026-12-15",
+      "desc": "开源自托管照片管理，类似私有云相册。",
+      "points": [
+        "照片存在自己的服务器上",
+        "支持智能整理照片",
+        "适合重视隐私的家庭相册方案"
+      ],
+      "title": "Immich",
+      "url": "https://github.com/immich-app/immich"
+    }
+  ],
+  "updated": "2026-12-16"
 }
