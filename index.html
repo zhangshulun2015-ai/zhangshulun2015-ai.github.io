@@ -67,6 +67,22 @@ footer{color:var(--muted);font-size:14px;margin-top:80px;text-align:center;line-
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(max-width:640px){#list-github,#list-ai{grid-template-columns:1fr}.card-in{padding:16px}nav input{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.card{opacity:1;transition:none}.card-in{transition:none}html{scroll-behavior:auto}}
+
+dialog{max-width:860px;padding:0;overflow:hidden}
+.ed{padding:48px 52px 44px;font-family:Georgia,"Songti SC","STSong","SimSun",serif}
+.ed .kicker2{color:#2997ff;font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;margin:0 0 18px}
+.ed h3{font-size:clamp(28px,4.5vw,42px);line-height:1.25;margin:0 0 20px;font-weight:700}
+.ed .lead{font-size:20px;line-height:1.7;color:#e8e8ed;border-left:3px solid #2997ff;padding-left:18px;margin:0 0 34px}
+.ed .cols{display:grid;grid-template-columns:1fr 240px;gap:40px}
+.ed .sec{margin:0 0 26px}
+.ed .sec h4{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;letter-spacing:.12em;color:#2997ff;margin:0 0 10px}
+.ed .sec p{font-size:17.5px;line-height:1.95;color:#d6d6db;margin:0}
+.ed .note{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;height:fit-content;position:sticky;top:0}
+.ed .note h4{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;letter-spacing:.12em;color:#bf5af2;margin:0 0 14px}
+.ed .note li{font-size:14.5px;line-height:1.75;color:#c7c7cc;margin-bottom:12px}
+.ed .note ul{padding-left:18px;margin:0}
+.ed .meta2{font-family:-apple-system,"PingFang SC",sans-serif;color:#a1a1a6;font-size:13px;margin:0 0 26px}
+@media(max-width:700px){.ed{padding:34px 24px}.ed .cols{grid-template-columns:1fr}.ed .note{position:static}}
 </style>
 </head>
 <body>
@@ -125,12 +141,16 @@ function render(){
 }
 function openDetail(k,i,trigger){
   const it=DATA[k][i],d=document.getElementById('detail');lastFocus=trigger||document.activeElement;
-  const pts=(Array.isArray(it.points)&&it.points.length)?'<ul>'+it.points.slice(0,3).map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>':'';
-  const body=(Array.isArray(it.body)&&it.body.length)?it.body.map(p=>`<p>${esc(p)}</p>`).join(''):'';
-  const srcLine=it.source?`<p style="font-size:13px">来源：${esc(it.source)}</p>`:'';
+  const secs=(Array.isArray(it.body)?it.body:[]).map(p=>{
+    const m=String(p).match(/^([^：:]{2,12})[：:]([\s\S]*)$/);
+    return m?`<div class="sec"><h4>${esc(m[1])}</h4><p>${esc(m[2])}</p></div>`:`<div class="sec"><p>${esc(p)}</p></div>`;
+  }).join('');
+  const pts=(Array.isArray(it.points)&&it.points.length)?`<aside class="note"><h4>■ 要点批注</h4><ul>${it.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></aside>`:'';
+  const words=(it.body||[]).join('').length+(it.points||[]).join('').length;
+  const mins=Math.max(1,Math.round(words/400));
   const src=it.url?`<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 / 仓库 ↗</a>`:'<p>原文链接待核实后补上。</p>';
   d.setAttribute('aria-label',it.title);
-  d.innerHTML=`<button class="close" aria-label="关闭">✕</button><p class="date">${esc(it.date)} · ${k==='github'?'GitHub 高星开源':'AI 教程'}</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>${body}${pts}${srcLine}${src}<p style="font-size:13px;margin-top:20px">本站只做中文提炼与索引，原文版权归原作者。</p>`;
+  d.innerHTML=`<div class="ed"><button class="close" aria-label="关闭">✕</button><p class="kicker2">${k==='github'?'GITHUB 高星开源':'AI 教程'} · ${esc(it.date)}</p><h3>${esc(it.title)}</h3><p class="lead">${esc(it.desc)}</p><p class="meta2">约 ${mins} 分钟读完${it.source?' · 来源：'+esc(it.source):''}${it.stars?' · ★ '+esc(fmtStars(it.stars))+'（收录时）':''}</p><div class="cols"><div>${secs}${src}<p style="font-size:13px;margin-top:22px;color:#8e8e93">本站只做中文提炼、点评与索引，原文版权归原作者。</p></div>${pts}</div></div>`;
   d.querySelector('.close').onclick=()=>d.close();
   d.showModal();
 }
