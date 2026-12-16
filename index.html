@@ -93,6 +93,7 @@ dialog{max-width:860px;width:calc(100vw - 32px);max-height:92dvh;padding:0;overf
 .card{transition:transform .25s ease,border-color .25s ease}
 .card:hover{transform:translateY(-4px)}
 .morebtn{display:block;margin:26px auto 6px;padding:12px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f5f5f7;font-size:15px;cursor:pointer}.morebtn:hover{background:rgba(255,255,255,.12)}
+.card .cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--border)}
 .starbadge{display:inline-block;flex:none;margin-left:auto;vertical-align:2px;font-size:13px;font-weight:700;color:#ffd60a;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.35);border-radius:999px;padding:2px 9px;white-space:nowrap}
 
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -145,7 +146,8 @@ function card(it,k){
   let tags='';
   if(k==='github'&&it.lang)tags=`<span class="tag">${esc(it.lang)}</span>`;
   if(k==='ai'&&Array.isArray(it.tags))tags=it.tags.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
-  return `<article class="card card--${k==='github'?'tool':'story'}" tabindex="0" role="button" aria-label="打开 ${esc(it.title)} 详情" data-k="${k}" data-i="${DATA[k].indexOf(it)}"><div class="card-in"><div class="row1"><h3 title="${esc(it.title)}">${esc(it.title)}</h3>${badge}</div><p>${esc(it.desc)}</p><div class="meta"><span>${esc(it.date)}</span><span class="tags">${tags}</span></div></div></article>`;
+  const cover=(typeof it.cover==='string'&&/^https:\/\//.test(it.cover))?`<img class="cover" src="${esc(it.cover)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+  return `<article class="card card--${k==='github'?'tool':'story'}" tabindex="0" role="button" aria-label="打开 ${esc(it.title)} 详情" data-k="${k}" data-i="${DATA[k].indexOf(it)}">${cover}<div class="card-in"><div class="row1"><h3 title="${esc(it.title)}">${esc(it.title)}</h3>${badge}</div><p>${esc(it.desc)}</p><div class="meta"><span>${esc(it.date)}</span><span class="tags">${tags}</span></div></div></article>`;
 }
 function bucket(date){
   const t=new Date();t.setHours(0,0,0,0);
