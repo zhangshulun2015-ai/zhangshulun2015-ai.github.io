@@ -180,9 +180,10 @@ function openDetail(k,i,trigger){
   const pts=(Array.isArray(it.points)&&it.points.length)?`<aside class="note"><h4>■ 要点批注</h4><ul>${it.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></aside>`:'';
   const words=(it.body||[]).join('').length+(it.points||[]).join('').length;
   const mins=Math.max(1,Math.round(words/400));
+  const extra=(Array.isArray(it.links)&&it.links.length)?'<div class="sec"><h4>深入链接</h4>'+it.links.map(l=>`<p style="margin:0 0 8px"><a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join('')+'</div>':'';
   const src=it.url?`<a class="src" href="${esc(it.url)}" target="_blank" rel="noopener">看原文 / 仓库 ↗</a>`:'<p>原文链接待核实后补上。</p>';
   d.setAttribute('aria-label',it.title);
-  d.innerHTML=`<div class="ed"><button class="close" aria-label="关闭">✕</button><p class="kicker2">${k==='github'?'GITHUB 高星开源':'AI 教程'} · ${esc(it.date)}</p><h3>${esc(it.title)}${k==='github'&&it.stars?` <span class="starbadge">★ ${esc(fmtStars(it.stars))}</span>`:''}</h3><p class="lead">${esc(it.desc)}</p><p class="meta2">约 ${mins} 分钟读完${it.source?' · 来源：'+esc(it.source):''}${it.stars?' · ★ '+esc(fmtStars(it.stars))+'（收录时）':''}</p><div class="cols"><div>${secs}${src}<p style="font-size:13px;margin-top:22px;color:#8e8e93">本站只做中文提炼、点评与索引，原文版权归原作者。</p></div>${pts}</div></div>`;
+  d.innerHTML=`<div class="ed"><button class="close" aria-label="关闭">✕</button><p class="kicker2">${k==='github'?'GITHUB 高星开源':'AI 教程'} · ${esc(it.date)}</p><h3>${esc(it.title)}${k==='github'&&it.stars?` <span class="starbadge">★ ${esc(fmtStars(it.stars))}</span>`:''}</h3><p class="lead">${esc(it.desc)}</p><p class="meta2">约 ${mins} 分钟读完${it.source?' · 来源：'+esc(it.source):''}${it.stars?' · ★ '+esc(fmtStars(it.stars))+'（收录时）':''}</p><div class="cols"><div>${secs}${extra}${src}<p style="font-size:13px;margin-top:22px;color:#8e8e93">本站只做中文提炼、点评与索引，原文版权归原作者。</p></div>${pts}</div></div>`;
   d.querySelector('.close').onclick=()=>d.close();
   d.showModal();
 }
