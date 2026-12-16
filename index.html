@@ -92,6 +92,7 @@ dialog{max-width:860px;width:calc(100vw - 32px);max-height:92dvh;padding:0;overf
 .card{transition:transform .25s ease,border-color .25s ease}
 .card:hover{transform:translateY(-4px)}
 @media(max-width:700px){#grid-github .card:first-child,#grid-ai .card:nth-child(5n+1){grid-column:span 1}}
+.morebtn{display:block;margin:26px auto 6px;padding:12px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f5f5f7;font-size:15px;cursor:pointer}.morebtn:hover{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -137,11 +138,17 @@ function card(it,k){
   if(k==='ai'&&Array.isArray(it.tags))meta+=it.tags.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
   return `<article class="card card--${k==='github'?'tool':'story'}" tabindex="0" role="button" aria-label="打开 ${esc(it.title)} 详情" data-k="${k}" data-i="${DATA[k].indexOf(it)}"><div class="card-in"><div class="cover" aria-hidden="true">${initial}</div><p class="date">${esc(it.date)}</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><div class="meta">${meta}</div></div></article>`;
 }
+const LIMIT={github:9,ai:15};
 function render(){
   for(const k of['github','ai']){
     const items=DATA[k].filter(it=>!query||(it.title+it.desc+(it.tags||[]).join(' ')).toLowerCase().includes(query));
     const el=document.getElementById('list-'+k);
-    el.innerHTML=items.map(it=>card(it,k)).join('');
+    const shown=query?items:items.slice(0,LIMIT[k]);
+    el.innerHTML=shown.map(it=>card(it,k)).join('');
+    let more=document.getElementById('more-'+k);
+    if(!more){more=document.createElement('button');more.id='more-'+k;more.className='morebtn';el.after(more)}
+    if(!query&&items.length>LIMIT[k]){more.style.display='block';more.textContent='展开更多（还有 '+(items.length-LIMIT[k])+' 条）';more.onclick=()=>{LIMIT[k]+=15;render()}}
+    else more.style.display='none';
     document.getElementById('empty-'+k).style.display=items.length?'none':'block';
     document.getElementById('sec-'+k).style.display=(filter==='all'||filter===k)?'':'none';
     document.getElementById('count-'+k).textContent='共 '+DATA[k].length+' 条';
