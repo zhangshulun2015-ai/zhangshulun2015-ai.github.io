@@ -27,10 +27,12 @@
       "name": "文",
       "url": "wen.html",
       "contents": [
-        "开源AI教程旧站链接",
-        "小招参考",
-        "小招·pi-web",
-        "书房目录"
+        "类别入口 wen.html",
+        "GitHub高星开源85篇 wen-github.html",
+        "AI教程155篇 wen-ai.html",
+        "小招参考 wen-xiaozhao.html",
+        "书房 wen-shufang.html",
+        "给AI看 wen-geiai.html"
       ]
     },
     {
@@ -94,5 +96,12 @@
     "film-jingmi-shenghuo.html",
     "film-wanmei-rizi.html",
     "film-qian-yu-qianxun.html"
+  ],
+  "wen_category_pages": [
+    "wen-github.html",
+    "wen-ai.html",
+    "wen-xiaozhao.html",
+    "wen-shufang.html",
+    "wen-geiai.html"
   ]
 }
