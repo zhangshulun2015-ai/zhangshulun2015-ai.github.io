@@ -2,12 +2,12 @@
 > 张华的一入口：摄影、电影、佛经、文章、收藏，居于逍遥，游于八卷。
 ## 八卷
 - 卷一影 ying.html 摄影21张、《我的一个同学》筹备、最爱十部详细介绍、书法空墙
-- 卷二声 sheng.html 心经、阴符经全文与音频对应
-- 卷三文 wen.html 类别入口：GitHub高星开源 wen-github.html 85篇、AI教程 wen-ai.html 155篇、小招参考 wen-xiaozhao.html、书房 wen-shufang.html、给AI看 wen-geiai.html
+- 卷二声 sheng.html 心经、阴符经、金刚经全文，译文逐句讲解，心经阴符经音频对应
+- 卷三文 wen.html 类别入口：GitHub高星开源 wen-github.html 87篇、AI教程 wen-ai.html 155篇、小招参考 wen-xiaozhao.html、书房 wen-shufang.html、给AI看 wen-geiai.html
 - 卷四物 wu.html 内屋占位，不对访客开放
 - 卷五智 zhi.html 网站智能体入口占位
 - 卷六裳 shang.html 朝代服装与AI影像资产目录
-- 卷七藏 cang.html 抖音收藏提炼10条详情、LibTV七案目录、电影收藏待导入
+- 卷七藏 cang.html 抖音收藏提炼10条详情、LibTV七案详情、电影收藏待导入
 - 卷八事 shi.html 待处理、十六空间跳转表、定时任务
 公开层不含私密内容。
 
