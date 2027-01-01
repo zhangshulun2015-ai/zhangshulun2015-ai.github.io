@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /xiaoyaoju/
+Sitemap: https://zhangshulun2015-ai.github.io/xiaoyaoju/sitemap.xml
