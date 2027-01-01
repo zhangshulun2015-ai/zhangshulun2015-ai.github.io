@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>案例02 · 明天更漫长 · 逍遥居</title><style>:root{--paper:#F5F0E6;--ink:#1A1A1A;--red:#B03A2E}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;line-height:1.9;overflow-x:hidden}a{color:inherit}.seal{display:inline-block;background:var(--red);color:var(--paper);padding:.35rem 1rem;border-radius:4px;letter-spacing:.4em;text-indent:.4em}.home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;background:radial-gradient(ellipse at 50% 18%,rgba(176,58,46,.07),transparent 60%),var(--paper)}.home h1{font-size:clamp(3.2rem,14vw,6.5rem);font-weight:900;letter-spacing:.28em;text-indent:.28em;line-height:1.15}.home .seal{margin-top:1.1rem}.home .sub{margin-top:1.2rem;opacity:.6;font-size:.92rem}.volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;width:min(560px,100%);margin-top:2.2rem}.vol{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:1rem .5rem;transition:transform .2s}.vol:nth-child(even){background:var(--red)}.vol:active{transform:scale(.98)}.vol .no{font-size:.78rem;opacity:.75;letter-spacing:.35em;text-indent:.35em}.vol .name{font-size:2rem;font-weight:900;letter-spacing:.2em;text-indent:.2em;line-height:1.3}.vol .hint{font-size:.8rem;opacity:.8}.vol .inner{font-size:.72rem;border:1px solid rgba(245,240,230,.7);border-radius:99px;padding:0 .55rem;margin-top:.25rem}@media(min-width:700px){.volumes{grid-template-columns:repeat(4,minmax(0,1fr));width:min(880px,100%)}.vol{min-height:132px}}footer{text-align:center;padding:2rem 1rem;opacity:.55;letter-spacing:.3em;font-size:.85rem}.top{position:sticky;top:0;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(26,26,26,.12);z-index:5}.top a{text-decoration:none;font-weight:700}.top .back{color:var(--red)}main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 3rem}h2{font-size:2rem;letter-spacing:.15em}h2 .no{color:var(--red);font-size:1rem;vertical-align:top;margin-right:.6rem}.tag{font-size:.8rem;border:1px solid rgba(26,26,26,.35);border-radius:99px;padding:.1rem .7rem;margin-left:.8rem;opacity:.75;vertical-align:middle}.desc{opacity:.78;margin:.8rem 0 1.4rem}.photos{columns:2;column-gap:.7rem}.photos img{width:100%;margin-bottom:.7rem;border-radius:6px;display:block}@media(min-width:700px){.photos{columns:3}}.card{border:1px solid rgba(26,26,26,.18);border-radius:8px;padding:1rem 1.2rem;margin:.7rem 0;background:rgba(255,255,255,.35);overflow-wrap:anywhere}.card a{color:var(--red)}audio{width:100%;margin:.4rem 0 1rem}.lock{border:1px dashed rgba(176,58,46,.55);border-radius:8px;padding:2.5rem 1rem;text-align:center;color:var(--red);letter-spacing:.2em}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem}.poster{aspect-ratio:2/3;background:var(--ink);color:var(--paper);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem;gap:.5rem}.poster small{opacity:.65}.bottomnav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2.5rem}.bottomnav a{text-decoration:none;border:1px solid rgba(26,26,26,.3);border-radius:99px;padding:.35rem .9rem}.bottomnav a.home-link{background:var(--red);color:var(--paper);border-color:var(--red)}
+h3{font-size:1.25rem;letter-spacing:.18em;margin:2rem 0 .6rem;padding-left:.7rem;border-left:4px solid var(--red)}
+.vname{writing-mode:vertical-rl;float:right;letter-spacing:.45em;font-weight:900;font-size:1.1rem;color:var(--red);border:1px solid rgba(176,58,46,.5);border-radius:4px;padding:.8rem .35rem;margin:0 0 1rem 1rem;background:rgba(255,255,255,.3)}
+.card strong{letter-spacing:.08em}.card ul{margin:.3rem 0 .3rem 1.2rem}table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92rem}td,th{border-bottom:1px solid rgba(26,26,26,.15);padding:.45rem .4rem;text-align:left;vertical-align:top}th{color:var(--red);letter-spacing:.15em}.oil{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.oil img{width:100%;border-radius:6px;display:block}.empty{border:1px dashed rgba(26,26,26,.35);border-radius:8px;padding:2rem 1rem;text-align:center;opacity:.65;letter-spacing:.3em;margin:.7rem 0}
+.crumb{opacity:.7;font-size:.9rem;margin-bottom:1rem}.crumb a{color:var(--red);text-decoration:none}.art{display:block;text-decoration:none}.art:hover{border-color:var(--red)}.meta{opacity:.65;font-size:.88rem}.body p{margin:.9rem 0}.points{background:rgba(176,58,46,.06);border-left:4px solid var(--red);padding:.8rem 1.2rem;margin:1.2rem 0}.points li{margin:.3rem 0 .3rem 1.2rem}.tag2{display:inline-block;border:1px solid rgba(26,26,26,.3);border-radius:99px;padding:.05rem .7rem;margin:.2rem .3rem .2rem 0;font-size:.85rem}.menu{display:grid;grid-template-columns:1fr;gap:.8rem}@media(min-width:700px){.menu{grid-template-columns:1fr 1fr}}.menu a{display:block;text-decoration:none;border:1px solid rgba(26,26,26,.2);border-radius:8px;padding:1.4rem;background:rgba(255,255,255,.35)}.menu a:hover{border-color:var(--red)}.menu b{font-size:1.4rem;letter-spacing:.12em;color:var(--red)}</style></head><body><div class="top"><a class="back" href="cang.html">← 回卷七·藏</a><a href="index.html">逍遥居</a><span>卷三</span></div><main><div class="vname">卷七·藏</div><p class="crumb"><a href="cang.html">卷七·藏</a> / LibTV七案</p><h2 style="font-size:1.7rem;line-height:1.5">案例02 · 明天更漫长</h2><p class="desc">LibTV 画布案例学习拆解：资产五类、资产链、五拆与复刻要点。原作归原作者，此处为学习笔记转述。</p><div class="card body"><p>画布：约65–70节点、117条连线；图片约18、视频约16、音频4、导演台1、多角度约8。纵长排布：上/左资产，中部早期短视频11–14，下方成熟版长视频17–20及副本，最下实验节点。资产池放射状喂给多个视频，同一场景男女主军大衣手提袋反复连入11–20；音频串联、视频抽音频。</p>
+<h3>与《油尖旺》不同：没有线稿阶段</h3>
+<p>直接写实文生图做资产表，再图生图修场景，最后全能参考生视频。</p>
+<ul>
+<li>1. 人物资产表：60岁东北男人（偏胖深灰毛衣胡子拉碴黑白杂发佝偻无神）、45岁女人改52岁农村女人（发团白发浅毛衣格子围裙套袖拖鞋）。统一左1/3超大面部特写、右2/3正侧背全身、纯白底无阴影8K写实。第二代更老，年龄主动往上推。</li>
+<li>2. 场景链：80年代狭小老宅长提示词定版（发黄污渍墙开放式小厨房木餐桌两椅暗帽灯24mm）→改机位→加挂历柜子更杂乱→更破旧→女人放进场景前景洗菜卡脖子以下不露脸→反复互换水池灶台左右→另一视角全景→专门去噪点去面部油光保留皮肤瑕疵。模型 Lib Image 切 Seedream 5.5 修图去AI感。</li>
+<li>3. 道具资产化：粉色80年代塑胶手套单独生成；军大衣、手提袋、散白酒桶、玻璃杯、筷子饭碗、炸花生米、女儿形象、《孔雀》质感参考图各一张，视频里逐个@引用。</li>
+<li>4. 视频两代：早期11–14，2.0全能参考720P，5–12秒单镜头短提示122–267字；成熟版17/18/19，2.5、4K、28–30秒、1400–1500字多镜头分镜；20是8秒补镜头；5是结尾全景样片。失败副本保留，靠副本迭代出28秒版与加台词30秒版。</li>
+</ul>
+<h3>提示词打法</h3>
+<ul>
+<li>图片人物：年龄/地域/体态/发型/服装/神态+固定三视图版式。</li>
+<li>图片场景：年代+空间关系+墙面痕迹+光源+氛围词+焦距。</li>
+<li>修图：只说改什么+其他保持不变。</li>
+<li>视频成熟模板：场景@图+站位；按秒分镜头（景别机位画左画右前景中景远景焦点转移切镜触发点）；每个名词后紧跟@素材图编号全锚定；台词写口音音色语气递进停顿；整体要求尾巴：女人全程不露脸、无背景音乐只留音效、无遮幅无字幕、复古油润、蒸汽灰尘丁达尔、胶片颗粒、表演去AI感、参考《孔雀》。</li>
+</ul>
+<h3>五拆</h3>
+<h3>1. 素材如何表现人物</h3>
+<p>男人靠三视图+军大衣+佝偻背影+喘气咳嗽+粗低东北嗓，几乎总背对侧对镜头，是被生活压弯；女人不给脸，只给围裙套袖粉手套洗菜洗碗的手背影拖鞋声——她是记忆中的功能性身影而非实体，本身就是叙事装置；女儿结尾才以握手抚背靠肩身体接触出现，用触觉证明现在时的亲人。</p>
+<h3>2. 道具为什么选这些</h3>
+<p>手提袋+袋中旧女布鞋=厂里带回的遗物，开头只拎进门放桌角，后段特写才看清鞋，是转折物证；军大衣=年代寒冷体力劳动者，脱下搭椅背完成回家卸甲；散白酒桶玻璃杯=借酒压情绪，杯水被怒吼震出波纹情绪外化；花生米炒青菜隔夜糙米饭=贫寒重复热来热去的婚姻日常；粉手套水龙头碗筷=女人一生家务劳动；苍蝇落鞋与花生米帽灯下飞=衰败时间停滞死亡气息；一杯冒热气开水=女儿照顾，与白酒对照回收。</p>
+<h3>3. 环境为什么选这个</h3>
+<p>80年代东北老居民楼一室、开放式厨房与餐桌同框，洗碗吃饭进门三动作一个固定机位同框，适合亡妻远景虚化父女中景时空叠印；狭小昏暗发黄墙帽灯单光源把人物困在记忆里，防盗门楼道冷光是唯一外部入口。反复调水池灶台门左右，是校准记忆舞台左右调度。</p>
+<h3>4. 语言如何突出人物</h3>
+<p>全片几乎只有男人说话：埋怨厂里人→骂饭菜→骂妻子沉默，从对外抱怨升级到否定婚姻，东北口音粗嗓喘气停顿捂脸哭，暴躁写成无力；女人全程无台词只有水声拖鞋声洗碗声，沉默既是控诉对象也是她已不在的证据；女儿只一句低声称呼完成身份揭示。画外音承担转场：跺脚声引门开、水龙头声引女人反应、暖水壶气声压过抽泣、脚步声引热水入画，无配乐声音成为情绪配乐。</p>
+<h3>5. 转折与铺垫回收</h3>
+<p>表面80年代夫妻冷战晚餐，真相妻子已去世、男人患阿尔茨海默、女儿陪他吃饭，他把记忆中亡妻当在场者。铺垫：女人永不露脸只手背影虚化远景；你走就走吧与厂里遗物旧布鞋暗示人已不在；对空气发火对方无回应；二十年没劲重复捂脸哭；苍蝇隔夜饭暖壶声衰败氛围。回收：女儿端热水入画称爸点明想妈，镜头上摇茫然眼睛特写；结尾全景亡妻半透明虚影厨房洗碗，女儿握手抚背靠肩，热水两盘菜都在。17–19悬念版揭示，5全景版真相视觉化。</p>
+<h3>新打法总结</h3>
+<p>无脸人物作叙事诡计、道具特写承担物证、声音替代配乐与对白、30秒多镜头长提示词一次生成整场戏、同一资产池放射喂多版本保留失败副本、去油光去噪点对抗AI感。姐妹号可用：道具先行埋转折、沉默人物不给脸、声音转场、资产池放射多版本。</p>
+<h3>资产归类</h3>
+<ul>
+<li>人物资产：每人一张资产表（左面部特写+右正侧背全身），年龄版本迭代保留。</li>
+<li>道具资产：每个道具单独一张图，视频里逐个@引用；转折物证单独特写。</li>
+<li>场景资产：一场景多视角迭代链（定版→改机位→加细节→人物入景→左右调度→去噪去油光定版）。</li>
+<li>质感参考资产：电影质感参考图定全片调。</li>
+<li>音频资产：音频节点串联，视频抽音频复用。</li>
+</ul>
+<p>用法：资产池放射状全连进每个视频，名词后@编号锚定，不出场也连注明暂不出场。</p></div><nav class="bottomnav"><a class="home-link" href="cang.html">← 回卷七·藏</a><a href="index.html">逍遥居</a></nav></main><footer>逍遥居 · 居于逍遥 游于八卷</footer></body></html>
