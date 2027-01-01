@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>案例01 · 画布制作流程与提示词结构 · 逍遥居</title><style>:root{--paper:#F5F0E6;--ink:#1A1A1A;--red:#B03A2E}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;line-height:1.9;overflow-x:hidden}a{color:inherit}.seal{display:inline-block;background:var(--red);color:var(--paper);padding:.35rem 1rem;border-radius:4px;letter-spacing:.4em;text-indent:.4em}.home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;background:radial-gradient(ellipse at 50% 18%,rgba(176,58,46,.07),transparent 60%),var(--paper)}.home h1{font-size:clamp(3.2rem,14vw,6.5rem);font-weight:900;letter-spacing:.28em;text-indent:.28em;line-height:1.15}.home .seal{margin-top:1.1rem}.home .sub{margin-top:1.2rem;opacity:.6;font-size:.92rem}.volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;width:min(560px,100%);margin-top:2.2rem}.vol{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:1rem .5rem;transition:transform .2s}.vol:nth-child(even){background:var(--red)}.vol:active{transform:scale(.98)}.vol .no{font-size:.78rem;opacity:.75;letter-spacing:.35em;text-indent:.35em}.vol .name{font-size:2rem;font-weight:900;letter-spacing:.2em;text-indent:.2em;line-height:1.3}.vol .hint{font-size:.8rem;opacity:.8}.vol .inner{font-size:.72rem;border:1px solid rgba(245,240,230,.7);border-radius:99px;padding:0 .55rem;margin-top:.25rem}@media(min-width:700px){.volumes{grid-template-columns:repeat(4,minmax(0,1fr));width:min(880px,100%)}.vol{min-height:132px}}footer{text-align:center;padding:2rem 1rem;opacity:.55;letter-spacing:.3em;font-size:.85rem}.top{position:sticky;top:0;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(26,26,26,.12);z-index:5}.top a{text-decoration:none;font-weight:700}.top .back{color:var(--red)}main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 3rem}h2{font-size:2rem;letter-spacing:.15em}h2 .no{color:var(--red);font-size:1rem;vertical-align:top;margin-right:.6rem}.tag{font-size:.8rem;border:1px solid rgba(26,26,26,.35);border-radius:99px;padding:.1rem .7rem;margin-left:.8rem;opacity:.75;vertical-align:middle}.desc{opacity:.78;margin:.8rem 0 1.4rem}.photos{columns:2;column-gap:.7rem}.photos img{width:100%;margin-bottom:.7rem;border-radius:6px;display:block}@media(min-width:700px){.photos{columns:3}}.card{border:1px solid rgba(26,26,26,.18);border-radius:8px;padding:1rem 1.2rem;margin:.7rem 0;background:rgba(255,255,255,.35);overflow-wrap:anywhere}.card a{color:var(--red)}audio{width:100%;margin:.4rem 0 1rem}.lock{border:1px dashed rgba(176,58,46,.55);border-radius:8px;padding:2.5rem 1rem;text-align:center;color:var(--red);letter-spacing:.2em}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.7rem}.poster{aspect-ratio:2/3;background:var(--ink);color:var(--paper);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem;gap:.5rem}.poster small{opacity:.65}.bottomnav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2.5rem}.bottomnav a{text-decoration:none;border:1px solid rgba(26,26,26,.3);border-radius:99px;padding:.35rem .9rem}.bottomnav a.home-link{background:var(--red);color:var(--paper);border-color:var(--red)}
+h3{font-size:1.25rem;letter-spacing:.18em;margin:2rem 0 .6rem;padding-left:.7rem;border-left:4px solid var(--red)}
+.vname{writing-mode:vertical-rl;float:right;letter-spacing:.45em;font-weight:900;font-size:1.1rem;color:var(--red);border:1px solid rgba(176,58,46,.5);border-radius:4px;padding:.8rem .35rem;margin:0 0 1rem 1rem;background:rgba(255,255,255,.3)}
+.card strong{letter-spacing:.08em}.card ul{margin:.3rem 0 .3rem 1.2rem}table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92rem}td,th{border-bottom:1px solid rgba(26,26,26,.15);padding:.45rem .4rem;text-align:left;vertical-align:top}th{color:var(--red);letter-spacing:.15em}.oil{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.oil img{width:100%;border-radius:6px;display:block}.empty{border:1px dashed rgba(26,26,26,.35);border-radius:8px;padding:2rem 1rem;text-align:center;opacity:.65;letter-spacing:.3em;margin:.7rem 0}
+.crumb{opacity:.7;font-size:.9rem;margin-bottom:1rem}.crumb a{color:var(--red);text-decoration:none}.art{display:block;text-decoration:none}.art:hover{border-color:var(--red)}.meta{opacity:.65;font-size:.88rem}.body p{margin:.9rem 0}.points{background:rgba(176,58,46,.06);border-left:4px solid var(--red);padding:.8rem 1.2rem;margin:1.2rem 0}.points li{margin:.3rem 0 .3rem 1.2rem}.tag2{display:inline-block;border:1px solid rgba(26,26,26,.3);border-radius:99px;padding:.05rem .7rem;margin:.2rem .3rem .2rem 0;font-size:.85rem}.menu{display:grid;grid-template-columns:1fr;gap:.8rem}@media(min-width:700px){.menu{grid-template-columns:1fr 1fr}}.menu a{display:block;text-decoration:none;border:1px solid rgba(26,26,26,.2);border-radius:8px;padding:1.4rem;background:rgba(255,255,255,.35)}.menu a:hover{border-color:var(--red)}.menu b{font-size:1.4rem;letter-spacing:.12em;color:var(--red)}</style></head><body><div class="top"><a class="back" href="cang.html">← 回卷七·藏</a><a href="index.html">逍遥居</a><span>卷三</span></div><main><div class="vname">卷七·藏</div><p class="crumb"><a href="cang.html">卷七·藏</a> / LibTV七案</p><h2 style="font-size:1.7rem;line-height:1.5">案例01 · 画布制作流程与提示词结构</h2><p class="desc">LibTV 画布案例学习拆解：资产五类、资产链、五拆与复刻要点。原作归原作者，此处为学习笔记转述。</p><div class="card body"><p>日期：2026-12-28</p>
+
+<h3>一句话流程</h3>
+<p>线稿先锁构图与造型，写实图再锁光影质感，三视图锁人物一致性，最后所有资产全连进复制的视频模板，用 11 段结构化提示词逐秒锁动作与承接。</p>
+<p>人物和场景不串、换镜头不变的原因：每张参考图分工锁死——人物管脸和身材，服装管衣服，场景管环境，构图管镜头；换镜头只换构图那张，其他不动。</p>
+<h3>画布排布</h3>
+<ul>
+<li>约 31 个节点：16 图片 + 15 视频，约 77 条连线。</li>
+<li>左/下资产区，按主体分行成组；中部道具与过渡资产；右上/右侧视频区，视频节点多列竖向堆叠像分镜墙。</li>
+<li>节点命名随意（大量副本），靠位置和缩略图区分，不靠名字。我们自己的画布用小编号，比他清楚。</li>
+</ul>
+<h3>一步一步步骤</h3>
+<h3>第 0 步：文案先行</h3>
+<ul>
+<li>先把文案搞到极致再动手：时代、人物穿着、每镜画面、人物身份去干什么，台词逻辑首尾对上。</li>
+<li>主人审核同意再生成。没有确定前用最小规格试生成，定版再正式生成。</li>
+</ul>
+<h3>第 1 步：人物资产链（每人一条）</h3>
+<ul>
+<li>1. 竖版全身线稿：黑白线稿只管构图和造型，不会变形，最简单。</li>
+<li>2. 9:16 写实全身彩图：引用线稿图生图，构图姿态透视完全一致，摧毁线稿特征。</li>
+<li>3. 16:9 资产表：左边 1/3 面部特写，右边 2/3 正面+侧面+背面全身，纯白背景。</li>
+<li>   - 全身一定不能有头（或头不清晰不能当脸参考）：全身头小不清晰，后面 AI 用了会出现不像。脸只认面部特写，全身只管体型服装鞋子。</li>
+<li>   - 相机参数示例：Sony Venice 摄影机、Panavision C 系列镜头、24mm 焦距、f/1.4 光圈、全画幅、阴影干净、电影级布光、变形镜头、广角、超高细节，8k resolution, raw photography, cinematic, photorealistic。</li>
+<li>   - 底层约束：去除脸上油光，绝对哑光，画面对比度低；普通人脸禁明星脸；保留识别点（斜挎包、雨靴、毛巾等）。</li>
+<li>4. 可加一张中近景写实图强调质感（汗、皮肤、道具质感）。</li>
+</ul>
+<h3>第 2 步：场景资产链（每场景一条）</h3>
+<ul>
+<li>1. 21:9 线稿定透视/构图：单点透视、正面立面、框中框，先写构图比例（如前景占下 1/3、主体占上 2/3）。</li>
+<li>2. 21:9 写实彩图：引用线稿，一次出多张（4 张）挑一张定版。</li>
+<li>3. 光影定调写清：清晨强光高对比、色温、光源方向，后面视频完全以场景图为准不再文字干预。</li>
+</ul>
+<h3>第 3 步：道具资产链</h3>
+<ul>
+<li>道具线稿 → 写实特写图（如红苹果线稿 → 极近微距写实红苹果），作为唯一道具参考。</li>
+<li>一次生成多张图是图生图：参考图锁外观，五视图一次生成一排（正前面、正侧面、顶面、正后面、斜侧面，纯白底），每张再连线生视频。</li>
+</ul>
+<h3>第 4 步：线稿提示词打法</h3>
+<ul>
+<li>英文长提示词，镜头与构图比例先行。</li>
+<li>统一套：纯钢笔线描、黑线白底、无色无渐变。</li>
+<li>光影转线条：强光=留白、百叶光=疏密排线、主体=剪影。</li>
+<li>负面约束：无 AI 油腻感、无脏颗粒、无乱排线、无变形透视/肢体。</li>
+<li>模型 Lib Image，21:9 或 9:16，2K，每节点 2 张。</li>
+</ul>
+<h3>第 5 步：转写实提示词打法</h3>
+<ul>
+<li>开头权重词「极致写实:1.5」，与参考图构图/姿态/透视完全一致。</li>
+<li>强令摧毁所有线稿/漫画特征，必须是真实物理世界。</li>
+<li>分段写：环境光影、场景道具、相机参数（Arri Alexa、变形镜头 2.39:1，借导演美学定调如高对比暖调、16mm 颗粒人文纪实）、质感微细节（汗珠、毛圈、锈架、水袋焦散、浮尘光束）。</li>
+<li>负面权重 1.5 封杀动漫/线稿/CGI/塑料感。</li>
+<li>模型 General image Pro，4K；场景 21:9、人物 9:16、资产表 16:9；引用上一步图。</li>
+</ul>
+<h3>第 6 步：视频节点（复制模板改内容）</h3>
+<ul>
+<li>每个视频节点复制同一模板再改分镜内容：21:9（姐妹号抖音用 9:16）、1080P、约 7 秒一节点 2 个镜头（3s+4s），或 15 秒一镜到底。</li>
+<li>连线扇形全连接：最终资产节点（人物资产表、场景图、道具图）作为枢纽，几乎连到每一个视频节点；不出场的也绑定注明「暂不出场」，用全量参考保一致性。代价连线极密难读。</li>
+<li>严格参考分工写法：严格参考图1汽车产品外观、图2图3汽车内饰、图4人物、图5镜头构图——每张管什么写死。</li>
+</ul>
+<h3>第 7 步：Seedance 2.0 十一段提示词（视频块下面文字）</h3>
+<p>链接人物和场景，按照文字生成视频。单节点约 3458 字：</p>
+<ul>
+<li>1. 基础设定：画幅、时长计数、镜头类型（一镜到底/斯坦尼康跟拍/纪实慢节奏）、内部结构无切镜。</li>
+<li>2. 参考绑定：{{Mixed}} = 唯一身份与造型参考，禁止文字重描或重新设计；场景参考图空间结构、色温、光源方向、光影氛围为唯一标准；不出场注明暂不出场；绑定后正文只使用对象别名，不重复 @编号。</li>
+<li>3. 镜头承接：起始镜头无需承接；后续写上一镜头状态、入镜方式、禁止重演/跳跃。</li>
+<li>4. 核心画面：一段话讲清这一镜发生什么。</li>
+<li>5. 空间连续性与方向锁定：场景主轴线、主体初始/结束位置、画面方向、世界方向、身体朝向、镜头位置、镜头运动、距离变化、画面占比变化、禁止反向移动。</li>
+<li>6. 时间轴与时空轨迹：分秒段（0-4s/4-7s/7-10s）逐段写动作。</li>
+<li>7. 情绪物理化：情绪写成肌肉物理反馈（肩膀下沉、苹果肌上提、眼角笑纹、反应时间差先转头看清再笑最后说话），严禁面无表情假人呆滞。</li>
+<li>8. 武术/打斗/激烈动作：无则写无。</li>
+<li>9. 光影与质感：完全以场景参考图为准，不做额外文字重描；夜景面部洁净保护，脏感只作用于背景地面空气，不附着脸部。</li>
+<li>10. 特效/动作/音效/对白：音效写具体（手推车轮子滚青石板、纸箱闷响、画外呼唤），对白写秒数和口型。</li>
+<li>11. 稳定约束与负面约束：身份造型严格保持参考图，不变脸不变造型不变体态；场景结构光源色温一致；动作方向与各方向一致；不得瞬移跳位置跳姿态跳朝向跳距离跳情绪；道具不消失不变形不漂移；情绪必须物理化；不新增人物（群演背影除外注明）；不生成字幕不新增文字；保留已有 logo/包装/招牌文字；不生成 BGM；字幕透明度=0；无 BGM 音量=0。</li>
+</ul>
+<h3>第 8 步：面板操作（LibTV 手感）</h3>
+<ul>
+<li>块点开底部大面板：顶部风格/配色/构图/节奏（视频）/相机预设；第二排 +上传/画布参考/标记/风格/聚焦/预设提示词（视频多角色库）；参考图缩略图带编号；提示词里图片引用芯片「图片1」；字数统计；底部模型/比例/清晰度/张数/时长/声音/生成按钮带消耗。</li>
+<li>顶部工具条：视频 Agent 辅助创作/深度动作捕捉/高清/去字幕/片段重拍/更多/下载；图片 元素编辑/高清/多角度/宫格切分/更多。</li>
+<li>资产库：生成历史/我保存的/我上传的，本项目/全部项目，点图放回画布。</li>
+<li>图片裁剪：图太大裁剪后，下方新建文字块连线，写按此裁剪图再次生成高清图。</li>
+<li>关联规则：没有连线就关联不了；图连线链接了才可以选择使用；勾选才带入生成。</li>
+</ul>
+<h3>第 9 步：拼接发布</h3>
+<ul>
+<li>逐镜视频拼接、定版清晰版才加字幕（白字黑边底部），试看小视频不加字幕。</li>
+<li>出镜说话只用生成原声不叠配音；旁白才用徐爱声音原声关干净。</li>
+<li>哼唱无歌词文案不称歌名。每条发布前主人点头看成品，带 AI 标注，不全自动直发。</li>
+</ul>
+<h3>省额度规矩</h3>
+<ul>
+<li>20% 验证 / 60% 成片镜 / 20% 返工；先一小镜验证拿到可复用资产。</li>
+<li>6–8 镜讲完故事；单段 4–6 秒，超 8 秒拆；大动作拆静态加小动；多人同框改单人特写轮切。</li>
+<li>没有确定前最小规格试生成；关键帧先审，单镜重做不重跑整条。</li>
+<li>徐爱额度 2027-01-01 重置，徐晴停生成；云 GPU 通了走云端。</li>
+</ul></div><nav class="bottomnav"><a class="home-link" href="cang.html">← 回卷七·藏</a><a href="index.html">逍遥居</a></nav></main><footer>逍遥居 · 居于逍遥 游于八卷</footer></body></html>
