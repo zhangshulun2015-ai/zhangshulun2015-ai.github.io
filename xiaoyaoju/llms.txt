@@ -10,3 +10,5 @@
 - 卷七藏 cang.html 抖音收藏提炼10条详情、LibTV七案目录、电影收藏待导入
 - 卷八事 shi.html 待处理、十六空间跳转表、定时任务
 公开层不含私密内容。
+
+最爱十部详情页：film-aiqing-duanpian.html、film-kongbu-fenzi.html、film-qiyu.html、film-mangzhong.html、film-sanxia-haoren.html、film-suzhou-he.html、film-yecaomei.html、film-jingmi-shenghuo.html、film-wanmei-rizi.html、film-qian-yu-qianxun.html
