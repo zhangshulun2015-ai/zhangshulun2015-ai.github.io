@@ -19,7 +19,9 @@
       "url": "sheng.html",
       "contents": [
         "心经全文与音频",
-        "阴符经全文与音频"
+        "阴符经全文与音频",
+        "金刚经三十二分全文",
+        "三经译文逐句讲解"
       ]
     },
     {
@@ -28,7 +30,7 @@
       "url": "wen.html",
       "contents": [
         "类别入口 wen.html",
-        "GitHub高星开源85篇 wen-github.html",
+        "GitHub高星开源87篇 wen-github.html",
         "AI教程155篇 wen-ai.html",
         "小招参考 wen-xiaozhao.html",
         "书房 wen-shufang.html",
@@ -69,7 +71,7 @@
       "url": "cang.html",
       "contents": [
         "抖音收藏提炼10条详情",
-        "LibTV七案目录",
+        "LibTV七案详情",
         "电影收藏待导入",
         "文学书待传"
       ]
@@ -103,5 +105,18 @@
     "wen-xiaozhao.html",
     "wen-shufang.html",
     "wen-geiai.html"
+  ],
+  "libtv_detail_pages": [
+    "cang-libtv-01.html",
+    "cang-libtv-02.html",
+    "cang-libtv-03.html",
+    "cang-libtv-04.html",
+    "cang-libtv-05.html",
+    "cang-libtv-06.html",
+    "cang-libtv-07.html"
+  ],
+  "wen_github_latest": [
+    "wen-github-086.html",
+    "wen-github-087.html"
   ]
 }
