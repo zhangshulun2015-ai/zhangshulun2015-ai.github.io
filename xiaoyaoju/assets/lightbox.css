@@ -1,0 +1,26 @@
+/* 逍遥居灯箱：宣纸米白 / 墨黑 / 朱砂 */
+.lb-open{overflow:hidden}
+.photos img,.thumbwall img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(20,18,15,.96);display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif}
+.lb.on{display:flex}
+.lb figure{margin:0;max-width:100vw;max-height:100svh;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100vw;max-height:100svh;object-fit:contain;display:block;opacity:0;transition:opacity .25s}
+.lb img.ready{opacity:1}
+.lb button{position:absolute;border:1px solid rgba(245,240,230,.45);background:rgba(26,26,26,.55);
+  color:#F5F0E6;border-radius:99px;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.lb button:active{background:#B03A2E;border-color:#B03A2E}
+.lb .lb-close{top:calc(.8rem + env(safe-area-inset-top));right:.8rem;width:2.9rem;height:2.9rem;font-size:1.35rem;line-height:1}
+.lb .lb-prev,.lb .lb-next{top:50%;transform:translateY(-50%);width:3.1rem;height:3.1rem;font-size:1.7rem;line-height:1}
+.lb .lb-prev{left:.7rem}.lb .lb-next{right:.7rem}
+.lb .lb-count{position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(1rem + env(safe-area-inset-bottom));color:#F5F0E6;opacity:.85;
+  letter-spacing:.35em;text-indent:.35em;font-size:.9rem;
+  background:rgba(26,26,26,.55);border:1px solid rgba(245,240,230,.3);
+  padding:.15rem .9rem;border-radius:99px}
+.lb .lb-spin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:#F5F0E6;letter-spacing:.4em;text-indent:.4em;opacity:.8}
+@media(max-width:700px){.lb .lb-prev{left:.35rem}.lb .lb-next{right:.35rem}
+  .lb .lb-prev,.lb .lb-next{width:2.8rem;height:2.8rem}}
