@@ -3,7 +3,7 @@
 ## 八卷
 - 卷一影 ying.html 摄影21张、《我的一个同学》筹备、最爱十部详细介绍、书法空墙
 - 卷二声 sheng.html 心经、阴符经、金刚经全文，译文逐句讲解，心经阴符经音频对应
-- 卷三文 wen.html 类别入口：GitHub高星开源 wen-github.html 87篇、AI教程 wen-ai.html 155篇、小招参考 wen-xiaozhao.html 25则（含论坛十九条通用规矩）、书房 wen-shufang.html、给AI看 wen-geiai.html
+- 卷三文 wen.html 类别入口：GitHub高星开源 wen-github.html 87篇、AI教程 wen-ai.html 155篇、小招参考 wen-xiaozhao.html 26则（含论坛十九条通用规矩）、书房 wen-shufang.html、给AI看 wen-geiai.html
 - 卷四物 wu.html 内屋占位，不对访客开放
 - 卷五智 zhi.html 网站智能体入口占位
 - 卷六裳 shang.html 朝代服装与AI影像资产目录
